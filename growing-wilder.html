@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Growing Wilder — The Horned Shadow: A Tale of Herne the Hunter | WeCology</title>
+    <meta name="description" content="The Horned Shadow — A Tale of Herne the Hunter. A story of ecological wisdom woven through the four ecosystem processes: water's circle, mineral's return, sun's gift, and community's weaving.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Growing Wilder Story Styles */
+        .gw-hero {
+            background: linear-gradient(135deg, var(--forest-deep) 0%, #0d1a12 60%, #1a2e1f 100%);
+            padding: 160px 24px 100px;
+            text-align: center;
+            color: var(--morning-mist);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gw-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 50% 80%, rgba(74, 103, 65, 0.3) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .gw-hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .gw-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 100px;
+            padding: 8px 20px;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            color: var(--clay-tan);
+            margin-bottom: 32px;
+        }
+
+        .gw-hero h1 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 300;
+            line-height: 1.15;
+            margin-bottom: 16px;
+            color: var(--morning-mist);
+        }
+
+        .gw-hero h1 em {
+            font-style: italic;
+            color: var(--clay-tan);
+        }
+
+        .gw-hero .gw-subtitle {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            font-weight: 300;
+            color: rgba(245, 243, 239, 0.7);
+            margin-bottom: 32px;
+            font-style: italic;
+        }
+
+        .gw-hero-image {
+            margin-bottom: 32px;
+        }
+
+        .gw-hero-image img {
+            max-width: 340px;
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            opacity: 0.9;
+        }
+
+        .gw-hero .gw-epigraph {
+            font-family: 'Fraunces', serif;
+            font-size: 1.05rem;
+            font-style: italic;
+            color: rgba(245, 243, 239, 0.55);
+            max-width: 580px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Story Body */
+        .gw-story {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+
+        .gw-chapter {
+            margin-bottom: 64px;
+        }
+
+        .gw-chapter h2 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.6rem, 3vw, 2rem);
+            font-weight: 600;
+            color: var(--forest-deep);
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--leaf-bright);
+            display: inline-block;
+        }
+
+        .gw-chapter h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.2rem;
+            font-weight: 400;
+            font-style: italic;
+            color: var(--moss-green);
+            margin-bottom: 20px;
+        }
+
+        .gw-chapter p {
+            font-size: 1.05rem;
+            line-height: 1.85;
+            color: var(--soil-black);
+            margin-bottom: 20px;
+        }
+
+        .gw-chapter .gw-wisdom {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            color: var(--moss-green);
+            background: rgba(74, 103, 65, 0.06);
+            border-left: 3px solid var(--leaf-bright);
+            padding: 20px 24px;
+            margin: 32px 0;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .gw-chapter .gw-dialogue {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            color: var(--earth-brown);
+            padding-left: 20px;
+            margin: 16px 0;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .gw-chapter .gw-herne {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            color: var(--forest-deep);
+            font-weight: 400;
+        }
+
+        .gw-separator {
+            text-align: center;
+            margin: 48px 0;
+            color: var(--leaf-bright);
+            font-size: 1.5rem;
+            letter-spacing: 0.5em;
+            opacity: 0.5;
+        }
+
+        .gw-end {
+            text-align: center;
+            font-family: 'Fraunces', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--forest-deep);
+            letter-spacing: 0.15em;
+            margin-top: 48px;
+        }
+
+        /* CTA Section */
+        .gw-cta {
+            background: linear-gradient(135deg, var(--forest-deep) 0%, #0d1a12 100%);
+            padding: 80px 24px;
+            text-align: center;
+            color: var(--morning-mist);
+        }
+
+        .gw-cta-container {
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .gw-cta h2 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-weight: 300;
+            margin-bottom: 16px;
+            color: var(--morning-mist);
+        }
+
+        .gw-cta p {
+            font-size: 1.05rem;
+            color: rgba(245, 243, 239, 0.7);
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+
+        .gw-cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .gw-cta .cta-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--leaf-bright);
+            color: var(--forest-deep);
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .gw-cta .cta-primary:hover {
+            background: var(--clay-tan);
+            transform: translateY(-2px);
+        }
+
+        .gw-cta .cta-primary svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .gw-cta .cta-transitional {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(245, 243, 239, 0.7);
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 14px 20px;
+            transition: color 0.3s ease;
+        }
+
+        .gw-cta .cta-transitional:hover {
+            color: var(--morning-mist);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="/" class="logo">We<span>Cology</span></a>
+        <button class="menu-toggle" aria-label="Toggle navigation menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="nav-links">
+            <div class="nav-links-center">
+                <a href="/#problem">The Challenge</a>
+                <a href="/#plan">The Process</a>
+                <a href="/eov.html">EOV</a>
+                <a href="/field-day.html">Field Day</a>
+                <a href="/#bng">BNG</a>
+                <a href="/#services">Services</a>
+                <a href="https://www.geodatatrack.com" target="_blank" rel="noopener noreferrer">GeoDataTrack</a>
+            </div>
+            <a href="/#contact" class="cta-btn">Start Your Journey</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="gw-hero">
+        <div class="gw-hero-content">
+            <div class="gw-hero-image">
+                <img src="herne-hunter.png" alt="Herne the Hunter — an antlered figure emerging from the mist of the ancient Wyldwood">
+            </div>
+            <div class="gw-hero-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                    <path d="M12 2C8 7 4 10 4 14a8 8 0 0016 0c0-4-4-7-8-12z"/>
+                </svg>
+                Growing Wilder
+            </div>
+            <h1>The Horned <em>Shadow</em></h1>
+            <p class="gw-subtitle">A Tale of Herne the Hunter</p>
+            <p class="gw-epigraph">&ldquo;A man cloaked in stag&rsquo;s horns, fierce as a storm, yet wise as the ancient oaks&rdquo;</p>
+        </div>
+    </section>
+
+    <!-- Story Content -->
+    <article class="gw-story">
+
+        <!-- Chapter One -->
+        <div class="gw-chapter">
+            <h2>Chapter One: The Calling</h2>
+            <p>In a village nestled at the edge of the Great Wyldwood, where the trees whispered secrets older than time, lived a boy named Torin. At sixteen, Torin was neither strong nor weak, neither bold nor timid&mdash;just a boy who drifted through life, unsure of his place. His father, a blacksmith, urged him to hammer iron and be practical. His mother, a weaver, spoke of kindness and patience. But Torin felt a restless ache, a longing for something he could not name.</p>
+            <p>One autumn evening, as the harvest moon hung low, the village elders gathered to tell tales of Herne the Hunter, the antlered spirit who haunted the Wyldwood. &ldquo;He is the wild heart of the forest,&rdquo; they said, &ldquo;a man cloaked in stag&rsquo;s horns, fierce as a storm, yet wise as the ancient oaks. Only those who dare to face him find their true strength.&rdquo; The villagers warned that Herne was dangerous, that boys who ventured too deep into the wood never returned&mdash;or returned changed.</p>
+            <p>That night, Torin dreamed of a stag with eyes like embers, its antlers casting shadows that danced like flames. The stag spoke: &ldquo;Find me, boy, or forever wander lost.&rdquo; Torin awoke trembling, the ache in his chest now a fire. Against his parents&rsquo; wishes, he took a waterskin, a loaf of bread, and a small knife, and slipped into the Wyldwood at dawn.</p>
+        </div>
+
+        <div class="gw-separator">&middot; &middot; &middot;</div>
+
+        <!-- Chapter Two -->
+        <div class="gw-chapter">
+            <h2>Chapter Two: The First Truth</h2>
+            <h3>Water&rsquo;s Way</h3>
+            <p>The Wyldwood was not what Torin expected. He had imagined danger&mdash;wolves, perhaps, or treacherous ravines. Instead, he found himself simply&hellip; lost. Not in direction, but in something deeper. The paths all looked the same. The trees seemed to turn away from him.</p>
+            <p>By the third day, his bread was gone. By the fifth, his waterskin ran dry. Torin&rsquo;s throat burned with thirst, his thoughts growing scattered and wild. He had passed streams, he realized with horror&mdash;he&rsquo;d heard them but ignored them, so fixed on finding Herne that he&rsquo;d dismissed the water as unimportant.</p>
+            <p>Now, truly desperate, he followed the sound of trickling water with new reverence. The spring he found bubbled between moss-covered stones, clear and cold. As he drank deeply, gasping, he saw how the water emerged from darkness beneath the rocks, fed the moss in emerald spirals, gathered in a small pool where a deer had recently visited (hoof prints in the soft mud), then spilled onward to join a larger stream below.</p>
+
+            <div class="gw-wisdom">Water does not demand or grasp. It receives, it gives, it cycles. Nothing truly owns it. Break this circle, and all things die.</div>
+
+            <p>Torin rested by the spring and watched. The water that saved his life had fallen as rain on these very trees, had been drawn up through their roots, released from their leaves, fallen again. The deer that drank here carried water in her blood to her fawn. The water in Torin&rsquo;s own tears&mdash;for he wept then, understanding something he couldn&rsquo;t name&mdash;would return to the earth, to the spring, to the sky.</p>
+            <p>He thought of his village, where they&rsquo;d built channels to control the streams, where they complained when rain fell &ldquo;at the wrong time.&rdquo; <em>We treat water like an enemy or a servant,</em> he realized. <em>Never as kin.</em></p>
+        </div>
+
+        <div class="gw-separator">&middot; &middot; &middot;</div>
+
+        <!-- Chapter Three -->
+        <div class="gw-chapter">
+            <h2>Chapter Three: The Second Truth</h2>
+            <h3>The Mineral Path</h3>
+            <p>Stronger now, Torin followed the stream downward. His hunger grew sharp as a blade. He searched for berries but found only withered remains&mdash;he had come too late in the season. His city-soft hands fumbled to dig roots, but he barely found anything edible.</p>
+            <p>On the eighth day, weak and stumbling, he came upon a clearing where a great oak had fallen, perhaps in last winter&rsquo;s storms. The massive trunk lay decomposing, its bark peeling away, its wood softening into rich, dark matter. Mushrooms erupted from its sides in pale shelves. Beetles and worms worked through the decaying wood. New saplings&mdash;oak, birch, rowan&mdash;sprouted from the fertile mound where the old tree was becoming soil.</p>
+            <p>A raven landed on the fallen trunk, black eyes gleaming with what seemed mockery. It tore at the soft wood, pulled free a fat grub, swallowed it whole, then fixed Torin with a stare as if to say: <em>You thought this was ruin? Watch.</em> It cawed once&mdash;sharp, amused&mdash;and flew off into the canopy.</p>
+            <p>Later that afternoon, Torin nearly stepped on a mother fox&rsquo;s den hidden beneath a tangle of brambles. She burst out, teeth bared in warning, kits squeaking behind her. Torin froze, hands raised. The fox held his gaze, then slowly backed away&mdash;not fleeing, but guiding him to step aside. When he did, she returned to her young, curling protectively around them. No attack came. Only the lesson: <em>Tread lightly; your path crosses many lives.</em></p>
+
+            <div class="gw-wisdom">Nothing is wasted. Everything returns. Every death feeds life. Every ending is a beginning.</div>
+
+            <p>He understood then: the minerals locked in that ancient oak&mdash;drawn from stone over centuries, lifted into wood and leaf&mdash;were being released back to the soil. They would feed the saplings, the mushrooms, the beetles. The raven would carry some away in its body, release them elsewhere. Round and round, borrowed and returned, nothing ever truly lost.</p>
+            <p>That night, Torin carefully tasted one small mushroom from a type his mother had gathered. It did not kill him. He ate more. The tree was feeding him even in its death&mdash;or was it death at all? The oak seemed more alive now than when it stood, pulsing with the activity of a thousand decomposers, feeding a dozen new beings.</p>
+            <p>He thought of the village graveyard, where they buried their dead in sealed boxes, &ldquo;protected&rdquo; from the earth. <em>We try to step outside the circle,</em> he thought. <em>As if we&rsquo;re too important to return what we&rsquo;ve borrowed.</em></p>
+        </div>
+
+        <div class="gw-separator">&middot; &middot; &middot;</div>
+
+        <!-- Chapter Four -->
+        <div class="gw-chapter">
+            <h2>Chapter Four: The Third Truth</h2>
+            <h3>Sun&rsquo;s Gift</h3>
+            <p>Days blurred together. Torin learned to move differently&mdash;more slowly, watching where he placed his feet, noticing more. He began to see patterns: where the light fell strongest, different plants grew. In the deep shade of dense pines, little grew but moss and ferns. Where lightning had struck and opened a gap in the canopy, brambles and young birch exploded in the sunlight.</p>
+            <p>One morning, he watched a patch of forest wake. As the sun rose, he saw what he had never noticed: the leaves turning to face the light. All of them. Every single leaf on every plant, adjusting, receiving. Flowers opening. Insects emerging to warm themselves. A grass snake uncoiling from its night-shelter to bask on a stone.</p>
+
+            <div class="gw-wisdom">All life is sunlight transformed. Captured by the green ones, passed from life to life.</div>
+
+            <p>He traced the path: Sun to leaf. Leaf to caterpillar. Caterpillar to bird. Bird (in death) to beetle, to fungus, to soil, to root, to leaf again. Energy flowing, always onward, never circling back (not like water and minerals) but cascading through the community, diminishing at each step, always needing new gifts from the sky.</p>
+            <p>Torin realized he had been eating sunlight all his life. The bread his mother baked&mdash;sunlight caught by wheat. The deer meat at festivals&mdash;sunlight caught by grass, transformed into flesh. Even the iron his father forged had been formed in the death of an ancient star, buried in earth until human hands freed it.</p>
+
+            <div class="gw-wisdom">We are not separate from this flow. We are made of light, water, stone&mdash;borrowed briefly, arranged into the pattern called Torin.</div>
+
+            <p>In the village, they lived as if they generated their own energy, as if their strength came from will alone. They had forgotten they were part of the cascade, dependent on the green growing things to catch the sun&rsquo;s gift and pass it on.</p>
+        </div>
+
+        <div class="gw-separator">&middot; &middot; &middot;</div>
+
+        <!-- Chapter Five -->
+        <div class="gw-chapter">
+            <h2>Chapter Five: The Fourth Truth</h2>
+            <h3>The Woven Community</h3>
+            <p>On the twentieth day, Torin was no longer the boy who had entered the wood. He moved quietly now. He ate what the forest offered. His eyes had learned to see.</p>
+            <p>And then he saw Herne.</p>
+            <p>Not suddenly&mdash;Herne had been there all along, Torin realized. The Hunter stood at the edge of a meadow where deer grazed, his form seeming to flicker between man and stag, shadow and substance. Antlers rose from his head, branching like the oaks, like the rivers, like the very blood vessels in Torin&rsquo;s own body.</p>
+            <p>Torin approached, no longer afraid. Herne did not speak at first, but gestured for the boy to sit. They watched the meadow together.</p>
+            <p>Torin saw: the deer grazing, pulling up grass. Birds following the deer, eating the insects the grazing disturbed. Their droppings feeding beetles. The deer themselves pruning the young trees, keeping the meadow open, preventing the forest from swallowing everything. A fox watching from the tree line&mdash;predator, yes, but also gardener, taking the weak and sick, keeping the herd healthy. Fungi threading through the soil beneath, connecting tree roots, sharing nutrients, sending signals of danger and abundance.</p>
+            <p>Even here, in the deep heart of the Wyldwood, a faint thread of smoke reached him&mdash;the acrid, metallic tang of his father&rsquo;s forge, carried on a wandering breeze. The village was not distant; its breath mingled with the forest&rsquo;s own.</p>
+
+            <p class="gw-dialogue"><span class="gw-herne">Do you see?</span> Herne&rsquo;s voice was wind and root and running water. <span class="gw-herne">Not individuals competing, but a community dancing. Each serves and is served. Remove one part, and the pattern unravels.</span></p>
+
+            <p>&ldquo;The village&mdash;&rdquo; Torin began.</p>
+
+            <p class="gw-dialogue"><span class="gw-herne">&mdash;has forgotten it is part of the pattern,</span> Herne finished. <span class="gw-herne">You fence yourselves away. You take without giving back. You simplify what should be diverse. You break the community and wonder why you feel so alone. Even your iron smoke drifts here, reminding the trees of the hands that shape stone and fire&mdash;yet you act as though the forge ends at your door.</span></p>
+
+            <p>Torin nodded, the smoke-scent now a bridge rather than a barrier.</p>
+
+            <p>&ldquo;But we need to eat,&rdquo; Torin said. &ldquo;We need shelter, warmth&mdash;&rdquo;</p>
+
+            <p class="gw-dialogue"><span class="gw-herne">Of course,</span> Herne said, and for the first time, the Hunter smiled. <span class="gw-herne">You are part of the community too. You are meant to participate, to tend, to belong. But somewhere you began to think you were masters rather than members. You forgot that when you damage the web, you damage yourself.</span></p>
+        </div>
+
+        <div class="gw-separator">&middot; &middot; &middot;</div>
+
+        <!-- Chapter Six -->
+        <div class="gw-chapter">
+            <h2>Chapter Six: The Return</h2>
+            <p>Herne stood, and Torin rose with him.</p>
+
+            <p class="gw-dialogue"><span class="gw-herne">You sought me to find your strength,</span> the Hunter said. <span class="gw-herne">But strength is not separation. True strength is knowing your place in the pattern&mdash;knowing what you receive and what you must give back. Will you remember this?</span></p>
+
+            <p>&ldquo;I will remember,&rdquo; Torin said. &ldquo;But will they listen?&rdquo;</p>
+
+            <p class="gw-dialogue"><span class="gw-herne">That is not your burden,</span> Herne said. <span class="gw-herne">Tell the truth you&rsquo;ve learned. Live by these four laws&mdash;Water&rsquo;s circle, Mineral&rsquo;s return, Sun&rsquo;s gift, Community&rsquo;s weaving. Show them a different way. Some will remember. Some will wake. That is enough.</span></p>
+
+            <p>The Hunter began to fade into the shadows between the trees, but his voice remained: <span class="gw-herne">&ldquo;You are not separate from the forest, Torin. You never were. The village is not separate. The water in your wells is the rain on these leaves. The food on your tables is the soil beneath these roots. The breath in your lungs is the gift of ten thousand green growing things. When the forest dies, so do you. When the forest thrives&hellip;&rdquo;</span></p>
+
+            <p>Torin finished the thought: &ldquo;So do we.&rdquo;</p>
+        </div>
+
+        <div class="gw-separator">&middot; &middot; &middot;</div>
+
+        <!-- Epilogue -->
+        <div class="gw-chapter">
+            <h2>Epilogue: The New Smith</h2>
+            <p>Torin returned to the village forty days after he&rsquo;d left, lean and weathered and growing wilder in ways the village could not yet name. His father saw it first&mdash;the way the boy moved differently, attended differently.</p>
+
+            <p>&ldquo;Did you find him?&rdquo; the blacksmith asked. &ldquo;Did you find Herne?&rdquo;</p>
+
+            <p>&ldquo;I found him,&rdquo; Torin said. &ldquo;Or he found me. Or perhaps we found each other.&rdquo;</p>
+
+            <p>In the months that followed, Torin apprenticed to his father, but not as before. He asked questions the old smith had never considered: Where did the charcoal come from, and were they taking too much? Could they capture the water running off the forge roof rather than letting it flood the street? What happened to the slag and waste&mdash;could it be returned to the earth in a way that helped rather than harmed?</p>
+
+            <p>His mother noticed too. Torin began dyeing wool with plants he gathered from the forest edge, bringing new colours to her weaving. He suggested letting part of the vegetable garden grow wild, and though the neighbours scoffed, soon more bees came, and the crops beside the wild patch grew more abundant.</p>
+
+            <p>Some villagers thought Torin had gone strange. But others&mdash;especially the young ones, and a few of the very old who remembered older ways&mdash;began to ask questions. What had he learned in the Wyldwood? What had Herne taught him?</p>
+
+            <p>Torin would smile and say: &ldquo;Four truths. Water must circle. Minerals must return. Sunlight must flow. Community must weave. If we honour these, we thrive. If we break them, we suffer&mdash;forest and village alike.&rdquo;</p>
+
+            <p>One crisp morning, a small girl&mdash;barely eight, with curious eyes&mdash;slipped away from her chores to follow Torin to the wood&rsquo;s edge. They sat quietly together as a small herd of deer emerged to graze. The girl watched, breathless, as birds darted in their wake. When a doe lifted her head and met their gaze without fear, the child whispered, &ldquo;They&rsquo;re not afraid of us.&rdquo;</p>
+
+            <p>Torin smiled. &ldquo;They&rsquo;re remembering we&rsquo;re kin.&rdquo;</p>
+
+            <p>Some scoffed. But others began to listen. An elder, sitting by the hearth one evening, nodded slowly. &ldquo;The old ones spoke of such circles once&hellip; before we built such high fences.&rdquo;</p>
+
+            <p>And sometimes, on autumn evenings when the harvest moon hung low, Torin would glimpse a horned shadow at the edge of the Wyldwood. Watching. Waiting. Calling to the next restless soul who would dare to remember what the world had forgotten:</p>
+
+            <div class="gw-wisdom">We are not apart from nature. We are a part of it. And in remembering, we grow wilder&mdash;together.</div>
+
+            <p class="gw-end">THE END</p>
+        </div>
+
+    </article>
+
+    <!-- CTA Section -->
+    <section class="gw-cta">
+        <div class="gw-cta-container">
+            <h2>Explore the Four Ecosystem Processes</h2>
+            <p>The four truths Torin learned in the Wyldwood are real. They are the four ecosystem processes that govern every landscape on Earth. Discover the science behind the story.</p>
+            <div class="gw-cta-buttons">
+                <a href="/ecological-intelligence.html" class="cta-primary">
+                    Four Ecosystem Processes
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href="/" class="cta-transitional">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                    Back to Home
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>WeCology</h3>
+                <p>Cultivating Ecological Intelligence for regenerative futures. Bridging the gap between intention and verified outcomes through holistic land management, ecosystem restoration, and rigorous verification.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Services</h4>
+                <a href="/#bng">Biodiversity Net Gain</a>
+                <a href="/eov.html">EOV Verification</a>
+                <a href="/field-day.html">Field Day</a>
+                <a href="/#services">Permaculture Design</a>
+                <a href="/#services">Carbon Projects</a>
+            </div>
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <a href="#">GeoDataTrack</a>
+                <a href="/ecological-intelligence.html">Four Ecosystem Processes</a>
+                <a href="/growing-wilder.html">Growing Wilder</a>
+            </div>
+            <div class="footer-links">
+                <h4>Connect</h4>
+                <a href="mailto:darren@we-cology.com">darren@we-cology.com</a>
+                <a href="https://geodatatrack.com">GeoDataTrack.com</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 WeCology. Cultivating Ecological Intelligence. Everything is connected.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuToggle.classList.remove('active');
+            });
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.gw-chapter, .gw-separator').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
